@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Lux Nails Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#fafafa;
+color:#333;
+}
+
+/* NAVBAR */
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:white;
+box-shadow:0 3px 15px rgba(0,0,0,0.08);
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 6%;
+}
+
+.logo{
+font-size:22px;
+font-weight:600;
+color:#e91e63;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:20px;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+/* BANNER */
+
+.banner{
+margin-top:60px;
+height:75vh;
+position:relative;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+opacity:0;
+transition:1s;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.banner-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+text-align:center;
+}
+
+.banner-text h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.btn{
+background:#e91e63;
+color:white;
+padding:14px 32px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* SECTIONS */
+
+section{
+padding:80px 8%;
+text-align:center;
+}
+
+h2{
+font-size:32px;
+margin-bottom:40px;
+}
+
+/* SERVIÇOS */
+
+.servicos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card i{
+font-size:30px;
+color:#e91e63;
+margin-bottom:10px;
+}
+
+/* GALERIA */
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.galeria img{
+width:100%;
+border-radius:12px;
+}
+
+/* AGENDA */
+
+.agenda{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+gap:12px;
+max-width:600px;
+margin:auto;
+}
+
+.horario{
+background:white;
+padding:12px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+cursor:pointer;
+}
+
+.horario.selecionado{
+border:2px solid #e91e63;
+}
+
+.horario.indisponivel{
+background:#ddd;
+cursor:not-allowed;
+}
+
+input{
+padding:10px;
+margin-top:20px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25d366;
+color:white;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.banner-text h1{
+font-size:32px;
+}
+
+.servicos{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:480px){
+
+.servicos{
+grid-template-columns:1fr;
+}
+
+.agenda{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">Lux Nails</div>
+
+<ul>
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#galeria">Galeria</a></li>
+<li><a href="#agenda">Agendar</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<!-- BANNER -->
+
+<div class="banner">
+
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1604654894610-df63bc536371')"></div>
+
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9')"></div>
+
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1596462502278-27bfdc403348')"></div>
+
+<div class="banner-text">
+
+<h1>Agende aqui o seu horário</h1>
+
+<button class="btn" onclick="scrollAgenda()">Agendar Agora</button>
+
+</div>
+
+</div>
+
+<!-- SERVIÇOS -->
+
+<section id="servicos">
+
+<h2>Nossos Serviços</h2>
+
+<div class="servicos">
+
+<div class="card">
+<i class="fa-solid fa-hand-sparkles"></i>
+<p>Manicure</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-shoe-prints"></i>
+<p>Pedicure</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-gem"></i>
+<p>Unha em Gel</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-paintbrush"></i>
+<p>Nail Art</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section id="galeria">
+
+<h2>Trabalhos</h2>
+
+<div class="galeria">
+
+<img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc">
+
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9">
+
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348">
+
+<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371">
+
+</div>
+
+</section>
+
+<!-- AGENDA -->
+
+<section id="agenda">
+
+<h2>Agendar Horário</h2>
+
+<div class="agenda" id="agendaBox"></div>
+
+<input id="nome" placeholder="Seu nome">
+
+<br><br>
+
+<button class="btn" onclick="agendar()">Confirmar</button>
+
+</section>
+
+<footer>
+
+<p>© 2026 Lux Nails Studio</p>
+
+</footer>
+
+<a class="whatsapp" href="#">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+
+/* BANNER */
+
+let slides=document.querySelectorAll(".slide")
+let index=0
+
+setInterval(()=>{
+
+slides[index].classList.remove("active")
+
+index=(index+1)%slides.length
+
+slides[index].classList.add("active")
+
+},5000)
+
+/* AGENDA */
+
+const horarios=[
+"08:00","09:00","10:00","11:00",
+"12:00","13:00","14:00","15:00",
+"16:00","17:00","18:00"
+]
+
+let selecionado=null
+
+const agenda=document.getElementById("agendaBox")
+
+horarios.forEach(h=>{
+
+let div=document.createElement("div")
+
+div.className="horario"
+
+div.innerText=h
+
+div.onclick=()=>{
+
+if(div.classList.contains("indisponivel")) return
+
+document.querySelectorAll(".horario").forEach(el=>el.classList.remove("selecionado"))
+
+div.classList.add("selecionado")
+
+selecionado=div
+
+}
+
+agenda.appendChild(div)
+
+})
+
+function agendar(){
+
+let nome=document.getElementById("nome").value
+
+if(!selecionado) return alert("Escolha um horário")
+
+if(!nome) return alert("Digite seu nome")
+
+selecionado.classList.remove("selecionado")
+
+selecionado.classList.add("indisponivel")
+
+alert("Horário reservado!")
+
+}
+
+function scrollAgenda(){
+
+document.getElementById("agenda").scrollIntoView({behavior:"smooth"})
+
+}
+
+</script>
+
+</body>
+</html>
